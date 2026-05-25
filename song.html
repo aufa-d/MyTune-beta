@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemutar - MyTune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen flex flex-col items-center">
+
+  <header class="py-10 text-center w-3/4">
+    <h1 id="songTitle" class="text-3xl font-extrabold tracking-tight">Memuat Trek...</h1>
+    <h2 id="songTitleTranslation" class="text-xl text-gray-400 mt-2 font-medium"></h2>
+  </header>
+
+  <section class="w-3/4 mb-4">
+    <div id="player" class="w-full aspect-video rounded-xl border border-[#262626] overflow-hidden shadow-2xl"></div>
+  </section>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+
+  <section id="liveKaraokeWrapper" class="w-3/4 mb-6 hidden">
+    <div class="w-full bg-[#121212] border border-[#262626] rounded-2xl p-5 shadow-xl">
+        <div id="liveKaraokeInner" class="flex flex-col md:flex-row gap-5 w-full overflow-hidden">
+            <div id="liveOriginalContainer" class="pane-active min-h-[4.5rem] bg-[#1a1a1a] border border-[#333] rounded-xl px-6 py-4 flex items-center justify-center shadow-inner">
+                <p id="liveOriginal" class="text-center text-xl font-extrabold tracking-wide text-white transition-all duration-200">🎵</p>
+            </div>
+            <div id="liveTransContainer" class="pane-active min-h-[4.5rem] bg-[#1a1a1a] border border-[#333] rounded-xl px-6 py-4 flex items-center justify-center shadow-inner">
+                <p id="liveTranslation" class="text-center text-xl font-extrabold tracking-wide text-gray-300 transition-all duration-200">🎵</p>
+            </div>
+        </div>
+    </div>
+  </section>
+
+  <section class="w-3/4 mb-8 flex flex-col gap-4">
+    <div id="songMeta" class="text-gray-500 text-xs tracking-wider uppercase font-semibold"></div>
+
+    <div class="flex flex-wrap items-center justify-between w-full gap-4 bg-[#121212] p-4 rounded-2xl border border-[#262626]">
+      
+      <div id="timeShiftContainer" class="hidden flex-wrap items-center bg-[#0a0a0a] border border-[#333] rounded-xl p-1.5 gap-1.5 shadow-inner">
+        <span class="text-gray-400 text-xs tracking-wide px-3 font-bold uppercase">Kompensasi LRC</span>
+        <button id="shiftMinBig" class="px-3 py-1.5 bg-[#1a1a1a] hover:bg-[#262626] text-white text-sm font-bold rounded-lg transition-colors">-1s</button>
+        <button id="shiftMinSmall" class="px-3 py-1.5 bg-[#1a1a1a] hover:bg-[#262626] text-white text-sm font-bold rounded-lg transition-colors">-0.1s</button>
+        <span id="shiftDisplay" class="text-white text-sm font-mono w-16 text-center tracking-tighter">+0.0s</span>
+        <button id="shiftPlusSmall" class="px-3 py-1.5 bg-[#1a1a1a] hover:bg-[#262626] text-white text-sm font-bold rounded-lg transition-colors">+0.1s</button>
+        <button id="shiftPlusBig" class="px-3 py-1.5 bg-[#1a1a1a] hover:bg-[#262626] text-white text-sm font-bold rounded-lg transition-colors">+1s</button>
+        <button id="applyShiftBtn" class="ml-2 px-5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold rounded-lg transition-colors shadow-md">Terapkan</button>
+      </div>
+
+      <div class="flex items-center gap-2.5 ml-auto">
+        <button id="toggleTranslation" class="px-5 py-2.5 bg-white text-black text-sm font-bold rounded-xl transition-colors shadow-md">Tampilkan Terjemahan</button>
+        <div class="w-px h-8 bg-[#333] mx-1"></div>
+        <button id="editSongBtn" class="px-5 py-2.5 bg-transparent border border-[#444] hover:bg-[#262626] text-white text-sm font-bold rounded-xl transition-colors">Modifikasi</button>
+        <button id="deleteSongBtn" class="px-5 py-2.5 bg-red-900/40 border border-red-900 hover:bg-red-900/80 text-red-200 text-sm font-bold rounded-xl transition-colors">Hapus</button>
+        <button id="backBtn" class="px-5 py-2.5 bg-[#262626] hover:bg-[#333] text-white text-sm font-bold rounded-xl transition-colors shadow-sm">Dasbor</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainLyricsWrapper" class="w-3/4 flex flex-col md:flex-row gap-6 mb-16 overflow-hidden">
+    <div id="lyrics" class="pane-active text-white"></div>
+    <div id="translation" class="pane-active text-gray-300"></div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/song.js"></script>
+</body>
+</html>

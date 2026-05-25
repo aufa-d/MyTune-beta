@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sinkronisasi Manual - MyTune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen flex flex-col">
+
+  <header class="py-6 px-8 border-b border-[#262626] flex justify-between items-center bg-[#121212] sticky top-0 z-50">
+    <div>
+      <h1 class="text-2xl font-extrabold tracking-tight">Studio Sinkronisasi Manual</h1>
+      <p class="text-gray-400 text-xs mt-0.5">Sematkan penanda waktu presisi langsung saat media berputar.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="cancelBtn" class="px-5 py-2 bg-transparent border border-[#444] hover:bg-[#262626] font-bold rounded-xl text-sm transition-colors">Batal</button>
+      <button id="saveReturnBtn" class="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm transition-colors shadow-lg">Simpan & Kembali</button>
+    </div>
+  </header>
+
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 p-8 max-w-[1600px] w-full mx-auto">
+    
+    <div class="lg:col-span-5 flex flex-col gap-5">
+      <div class="sticky top-28 flex flex-col gap-5">
+        
+        <div class="w-full aspect-video rounded-2xl border border-[#262626] overflow-hidden shadow-2xl bg-000">
+          <div id="player"></div>
+        </div>
+
+        <div class="bg-[#121212] border border-[#262626] p-5 rounded-2xl flex flex-col items-center justify-center gap-1 shadow-md">
+          <span class="text-xs text-gray-500 font-bold uppercase tracking-widest">Waktu Media Saat Ini</span>
+          <div id="currentTimeDisplay" class="text-4xl font-mono font-black text-blue-400 tracking-tight">00:00.00</div>
+        </div>
+
+        <div class="bg-[#121212]/50 border border-[#262626] p-5 rounded-2xl text-sm leading-relaxed text-gray-400">
+          
+          <p class="font-bold text-white mb-2 uppercase text-xs tracking-wider border-b border-[#333] pb-2">Indikator Warna Baris:</p>
+          <div class="flex flex-col gap-2.5 text-xs mb-5 mt-3">
+            <div class="flex items-center gap-3">
+              <div class="w-3.5 h-3.5 rounded-full bg-blue-500/40 border border-blue-500/60 shadow-[0_0_8px_rgba(59,130,246,0.5)]"></div>
+              <span class="font-medium text-gray-300">Fokus Edit Manual (Biru)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-3.5 h-3.5 rounded-full bg-green-500/40 border border-green-500/60 shadow-[0_0_8px_rgba(34,197,94,0.5)]"></div>
+              <span class="font-medium text-gray-300">Sedang Diputar / Karaoke (Hijau)</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-3.5 h-3.5 rounded-full bg-teal-500/50 border border-teal-500/60 shadow-[0_0_8px_rgba(20,184,166,0.5)]"></div>
+              <span class="font-medium text-gray-300">Fokus Edit & Sedang Diputar (Teal)</span>
+            </div>
+          </div>
+
+          <p class="font-bold text-white mb-3 uppercase text-xs tracking-wider border-b border-[#333] pb-2">Pintasan Keyboard (Hotkeys):</p>
+          <ul class="space-y-2 text-xs">
+            <li class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 bg-[#333] text-white rounded font-mono font-bold min-w-[5.5rem] text-center">Spasi</kbd>
+              <span>Mencatat waktu (Set) & otomatis pindah ke baris berikutnya.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 bg-[#333] text-white rounded font-mono font-bold min-w-[5.5rem] text-center">Backspace</kbd>
+              <span>Menghapus waktu baris aktif & kembali ke baris sebelumnya.</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 bg-[#333] text-white rounded font-mono font-bold min-w-[5.5rem] text-center">Enter</kbd>
+              <span>Memutar ulang video dari waktu baris aktif (Play Uji).</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 bg-[#333] text-white rounded font-mono font-bold min-w-[5.5rem] text-center">← / →</kbd>
+              <span>Menggeser mikro penanda waktu mundur / maju (±0.1 detik).</span>
+            </li>
+            <li class="flex items-center gap-2">
+              <kbd class="px-2 py-0.5 bg-[#333] text-white rounded font-mono font-bold min-w-[5.5rem] text-center">↑ / ↓</kbd>
+              <span>Navigasi manual pindah fokus antar baris lirik.</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 flex flex-col bg-[#121212] border border-[#262626] rounded-2xl p-6 shadow-xl h-[calc(100vh-12rem)] overflow-y-auto">
+      <div id="lyricsSyncList" class="space-y-3 pr-2"></div>
+    </div>
+
+  </main>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preferensi AI - MyTune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen py-12 flex justify-center"> 
+  
+  <div class="w-full max-w-2xl px-6">
+    <div class="mb-8 border-b border-[#262626] pb-6">
+      <h1 class="text-3xl font-extrabold tracking-tight">Preferensi Sistem AI</h1>
+      <p class="text-gray-400 mt-2 text-sm">Konfigurasi arsitektur komputasi awan untuk penerjemahan otomatis.</p>
+    </div>
+    
+    <div class="bg-[#121212] p-8 rounded-2xl border border-[#262626] shadow-xl">
+      <form id="settingsForm" class="flex flex-col gap-6">
+        
+        <div class="flex flex-col gap-2">
+          <label class="font-bold text-gray-300 text-sm tracking-wide">PENYEDIA LAYANAN (LLM)</label>
+          <select id="llmSelect" class="w-full p-3.5 rounded-lg bg-[#0a0a0a] text-white border border-[#333] focus:border-blue-500 outline-none transition-colors appearance-none cursor-pointer">
+            <option value="Gemini AI">Gemini AI</option>
+            <option value="Ollama Cloud">Ollama Cloud</option>
+          </select>
+        </div>
+
+        <div id="apiKeyContainer" class="flex flex-col gap-2">
+          <label id="apiKeyLabel" class="font-bold text-gray-300 text-sm tracking-wide uppercase">Kredensial Autentikasi</label>
+          <input type="password" id="apiKeyInput" placeholder="Masukkan Kunci API / Token Bearer..." 
+            class="w-full p-3.5 rounded-lg bg-[#0a0a0a] text-white border border-[#333] focus:border-blue-500 outline-none transition-colors font-mono">
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-bold text-gray-300 text-sm tracking-wide">MODEL KOMPUTASI</label>
+          <select id="modelSelect" class="w-full p-3.5 rounded-lg bg-[#0a0a0a] text-white border border-[#333] focus:border-blue-500 outline-none transition-colors appearance-none cursor-pointer">
+            <!-- Diinjeksi otomatis oleh JS -->
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <label class="font-bold text-gray-300 text-sm tracking-wide">INSTRUKSI SISTEM (PROMPT)</label>
+          <textarea id="promptInput" rows="5" placeholder="Definisikan parameter terjemahan, gaya bahasa, atau aturan khusus..." 
+            class="w-full p-3.5 rounded-lg bg-[#0a0a0a] text-white border border-[#333] focus:border-blue-500 outline-none resize-y transition-colors leading-relaxed"></textarea>
+          <p class="text-xs text-gray-500 mt-1">Panduan ini akan diinjeksikan secara *pre-flight* untuk mengatur perilaku AI secara absolut.</p>
+        </div>
+
+        <div class="flex justify-end gap-4 mt-6 pt-6 border-t border-[#262626]">
+          <button type="button" onclick="window.history.back()" class="px-6 py-2.5 bg-transparent border border-[#444] hover:bg-[#262626] text-white font-semibold rounded-lg transition-colors">
+            Batalkan
+          </button>
+          <button type="submit" id="saveBtn" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-lg transition-colors shadow-lg">
+            Simpan Konfigurasi
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+  
+  <script src="js/settings.js"></script>
+</body>
+</html>

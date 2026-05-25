@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modifikasi Trek - MyTune</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css"> 
+</head>
+<body class="bg-[#0a0a0a] text-white min-h-screen flex flex-col items-center py-10">
+
+  <header class="w-3/4 mb-8 border-b border-[#262626] pb-4">
+    <h1 class="text-3xl font-extrabold tracking-tight">Modifikasi Trek</h1>
+    <p class="text-gray-400 mt-1 text-sm">Perbarui metadata, lirik, atau terjemahan pada pangkalan data.</p>
+  </header>
+
+  <main class="w-3/4 mb-12">
+    <form id="editSongForm" class="space-y-5 bg-[#121212] p-8 rounded-2xl border border-[#262626] shadow-xl">
+      
+      <div id="videoPreviewContainer" class="hidden w-full aspect-video mb-6 transition-all duration-500 overflow-hidden rounded-xl border border-[#333]">
+        <iframe id="videoPreviewPlayer" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label for="title" class="block mb-1.5 text-sm font-bold text-gray-300 tracking-wide">JUDUL TREK</label>
+          <input id="title" type="text" spellcheck="false" class="w-full p-3 rounded-xl bg-[#0a0a0a] text-white border border-[#333] focus:outline-none focus:border-blue-500 transition-colors" required>
+        </div>
+        <div>
+          <label for="titleTranslation" class="block mb-1.5 text-sm font-bold text-gray-300 tracking-wide">TERJEMAHAN JUDUL</label>
+          <input id="titleTranslation" type="text" spellcheck="false" class="w-full p-3 rounded-xl bg-[#0a0a0a] text-white border border-[#333] focus:outline-none focus:border-blue-500 transition-colors">
+        </div>
+      </div>
+
+      <div>
+        <label for="youtubeUrl" class="block mb-1.5 text-sm font-bold text-gray-300 tracking-wide mt-2">TAUTAN YOUTUBE</label>
+        <div class="flex gap-3 mb-6">
+          <input id="youtubeUrl" type="url" spellcheck="false" class="flex-grow p-3 rounded-xl bg-[#0a0a0a] text-white border border-[#333] focus:outline-none focus:border-blue-500 transition-colors" required>
+          <button type="button" id="fetchYoutubeBtn" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-500 transition-colors shadow-md whitespace-nowrap">
+            Ekstrak Info
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full pt-4 border-t border-[#262626]">
+        <div class="flex flex-col h-full gap-3">
+          <div class="flex justify-between items-center w-full">
+            <label for="lyrics" class="text-sm font-bold text-gray-300 tracking-wide">TRANSKRIP LIRIK</label>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="syncLabel" class="text-xs font-bold text-gray-400">Mode Teks Biasa</span>
+              <button type="button" id="syncToggle" class="relative inline-flex h-6 w-11 items-center rounded-full bg-gray-600 transition-colors duration-300 focus:outline-none">
+                <span id="syncDot" class="inline-block h-4 w-4 translate-x-1 rounded-full bg-white transition-transform duration-300"></span>
+              </button>
+              <button type="button" id="searchLyricsBtn" class="px-3 py-1.5 bg-[#262626] border border-[#444] text-white text-xs rounded-lg font-bold hover:bg-[#333] transition-colors">Cari Lirik</button>
+              <button type="button" id="manualSyncBtn" class="px-3 py-1.5 bg-blue-600 text-white text-xs rounded-lg font-bold hover:bg-blue-500 transition-colors">Sinkronisasi Manual</button>
+            </div>
+          </div>
+          <textarea id="lyrics" spellcheck="false" class="w-full flex-1 min-h-[24rem] p-5 rounded-xl bg-[#0a0a0a] text-white border border-[#333] focus:outline-none focus:border-blue-500 resize-y leading-relaxed font-mono text-sm"></textarea>
+        </div>
+
+        <div class="flex flex-col h-full gap-3">
+          <div class="flex justify-between items-center w-full">
+            <label class="text-sm font-bold text-gray-300 tracking-wide">TERJEMAHAN</label>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="window.location.href='settings.html'" class="px-3 py-1.5 bg-transparent border border-[#444] hover:bg-[#262626] text-white text-xs font-bold rounded-lg transition-colors">Preferensi</button>
+              <button type="button" id="translateBtn" class="px-4 py-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-bold rounded-lg transition-colors shadow-sm">Terjemahkan (AI)</button>
+            </div>
+          </div>
+          <textarea id="translation" name="translation" spellcheck="false" class="w-full flex-1 min-h-[24rem] p-5 rounded-xl bg-[#0a0a0a] text-gray-300 border border-[#333] focus:outline-none focus:border-blue-500 resize-y leading-relaxed font-mono text-sm"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 pt-6 mt-4">
+        <button type="button" onclick="window.location.href='song.html?id=' + new URLSearchParams(window.location.search).get('id')" class="px-6 py-2.5 bg-transparent border border-[#444] text-white rounded-xl font-bold hover:bg-[#262626] transition-colors">
+          Batal
+        </button>
+        <button type="submit" class="px-6 py-2.5 bg-white text-black rounded-xl font-bold hover:bg-gray-200 transition-colors shadow-lg">
+          Perbarui Data Trek
+        </button>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/edit.js"></script>
+  <script src="js/translate.js"></script>
+</body>
+</html>
